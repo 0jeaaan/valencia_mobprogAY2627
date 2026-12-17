@@ -49,3 +49,33 @@ For Enhancement 3, the Like, Comment and Share buttons were turned into one reus
 - *Readability with the new colors.* Blue text on a dark purple bar was hard to read, so I used the light rose/peach colors for text and selected icons on dark backgrounds.
 
 **Screenshots:** before and after the enhancement are in the `SCREENSHOTS/Lab 2A` folder of the submission.
+
+---
+
+## Lab Activity 3: discussion
+
+**Question:** Discuss how you integrate the widgets to another screen. What are the challenges that you've encountered and how you addressed it.
+
+**Reusing widgets on another screen.** The new `ProfileScreen` is built almost entirely from widgets I already had:
+- `PostCard` (formerly `newsfeed_card.dart` / `NewsfeedCard`) is the same card used in the newsfeed. The Posts tab just loops over my own posts and creates a `PostCard` for each one, with the same like/comment/share buttons, avatar and image area (Enhancement 3).
+- `CustomInfo` (formerly `notification.dart` / `NotificationWidget`) is the same row layout used for notifications. In the About tab it shows *Works*, *Education*, *Lives in*, *Hobbies* and *App* (Enhancement 4). I added an optional `icon` parameter so the same widget can show an icon instead of a picture.
+- `CustomButton` is a new reusable button. Passing `buttonType: 'outlined'` or `'elevated'` changes its style, so Follow and Message are one widget with two looks.
+- `CustomText` is still used for every text.
+
+Because these widgets only take data through their constructors, I could import them into another screen and use them without changing their code. Renaming the files to more general names (`post_card`, `custom_info`) also makes it clearer that they're meant to be reused anywhere, not only in the newsfeed or notifications.
+
+**Enhancements**
+1. My name, **Jean Paula C. Valencia**, is shown on the profile and as the AppBar title on the Profile tab (`profileName` in `constants.dart`). The newsfeed and notifications now accept an **asset image, a network image, or nothing**: the helper `imageProviderFrom()` returns a `NetworkImage` for values starting with `http`, an `AssetImage` for other paths, and `null` for empty values. When it's empty, `UserAvatar` shows a person icon. Network post images use `Image.network` with a `loadingBuilder` (spinner) and an `errorBuilder` (broken-image placeholder), so a bad link never breaks the layout.
+2. Followers and following are my own values (`1.2K` and `348`).
+3. The Posts tab reuses `PostCard` for my wall posts.
+4. The About tab describes me using `CustomInfo`.
+5. The Photos tab uses `GridView.builder` with 3 columns and 15 photos (9 from assets, 6 from the network), with rounded corners and an error fallback.
+
+**Challenges and how I addressed them**
+- *Renaming files broke imports.* After renaming `newsfeed_card.dart` → `post_card.dart` and `notification.dart` → `custom_info.dart`, every screen that imported them failed. I updated the imports and class names everywhere, then ran `flutter analyze` until it reported no issues.
+- *Asset vs. network images.* `AssetImage` can't load a URL and `NetworkImage` can't load an asset path. Instead of repeating if/else checks in every widget, I put the decision in one helper function (`imageProviderFrom`) and reused it in `PostCard`, `UserAvatar` and `CustomInfo`.
+- *Empty values.* An empty string would crash or show a blank circle, so empty or `null` values now fall back to an icon or a placeholder.
+- *TabBarView inside a scroll view.* `TabBarView` needs a fixed height inside `SingleChildScrollView`, so it's wrapped in a `SizedBox` with a height. The `GridView` uses `primary: false` so it doesn't fight the outer scroll.
+- *AppBar title didn't change after hot reload.* The titles list is created once in the `State`, so hot reload kept the old value. A **hot restart** rebuilt the state and showed my name.
+
+**Screenshots:** before and after the enhancement are in the `SCREENSHOTS/Lab 3A` folder of the submission.
