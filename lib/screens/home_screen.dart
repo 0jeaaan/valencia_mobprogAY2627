@@ -1,6 +1,7 @@
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:valencia_mobprogay2627/constants.dart';
 import 'package:valencia_mobprogay2627/screens/newsfeed_screen.dart';
+import 'package:valencia_mobprogay2627/screens/notification_screen.dart';
 import 'package:valencia_mobprogay2627/widgets/custom_text.dart';
 import 'package:flutter/material.dart';
 
@@ -31,7 +32,7 @@ class _HomeScreenState extends State<HomeScreen> {
       ),
       body: PageView(
         controller: _pageController,
-        children: const <Widget>[NewsfeedScreen()],
+        children: const <Widget>[NewsfeedScreen(), NotificationScreen()],
         onPageChanged: (page) {
           setState(() {
             _selectedIndex = page;
