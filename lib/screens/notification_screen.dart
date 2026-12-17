@@ -10,6 +10,9 @@ const List<Map<String, String>> notifications = [
     'avatarImage': 'https://api.dicebear.com/9.x/avataaars/png?seed=Steve',
     'post': 'Liked your post',
     'description': '“Welcome to JeanBook!”',
+    'date': 'December 18, 2026',
+    'likes': '2000',
+    'imageUrl': 'https://picsum.photos/seed/jeanbook-detail/800/800',
   },
   {
     'name': 'Tony Stark',
@@ -151,6 +154,9 @@ class _NotificationScreenState extends State<NotificationScreen> {
             post: item['post']!,
             description: item['description']!,
             avatarImage: item['avatarImage'],
+            date: item['date'] ?? '',
+            numOfLikes: int.tryParse(item['likes'] ?? '') ?? 0,
+            imageUrl: item['imageUrl'] ?? '',
           );
         },
       ),
