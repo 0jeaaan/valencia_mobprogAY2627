@@ -13,13 +13,14 @@ class NewsfeedScreen extends StatelessWidget {
           postContent: 'I can do this all day! #AvengersAssemble',
           date: '2 hours ago',
           numOfLikes: 10,
+          avatarPath: 'assets/images/profile.jpg',
         ),
         NewsfeedCard(
           userName: 'Tony Stark',
           postContent: 'I am Iron Man. #GeniusBillionairePlayboyPhilanthropist',
           date: 'December 1, 2023',
           numOfLikes: 3000,
-          hasImage: true,
+          imagePath: 'assets/images/post1.jpg',
         ),
       ],
     );
