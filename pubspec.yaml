@@ -1,0 +1,26 @@
+name: valencia_mobprogay2627
+description: "JeanBook - Mobile Programming laboratory activities of Jean Paula C. Valencia (INF248MWA)."
+publish_to: 'none'
+version: 0.1.0+1
+
+environment:
+  sdk: ^3.11.0
+
+dependencies:
+  flutter:
+    sdk: flutter
+  # important!
+  flutter_screenutil: ^5.9.3
+
+dev_dependencies:
+  flutter_test:
+    sdk: flutter
+  flutter_lints: ^6.0.0
+
+# important!
+flutter:
+  assets:
+    - assets/icons/
+    - assets/images/
+  # fonts are optional (not included)
+  uses-material-design: true
