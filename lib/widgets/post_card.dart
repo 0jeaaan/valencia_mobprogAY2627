@@ -3,21 +3,21 @@ import 'package:valencia_mobprogay2627/constants.dart';
 import 'package:valencia_mobprogay2627/widgets/custom_text.dart';
 import 'package:flutter/material.dart';
 
-class NewsfeedCard extends StatelessWidget {
+class PostCard extends StatelessWidget {
   final String userName;
   final String postContent;
   final String date;
   final int? numOfLikes;
   final String? imagePath; // Enhancement 1: optional post image (asset path)
-  final String? avatarPath; // Enhancement 2: optional profile image
-  const NewsfeedCard({
+  final String? avatarImage; // profile image (network URL)
+  const PostCard({
     super.key,
     required this.userName,
     required this.postContent,
     required this.date,
     this.numOfLikes,
     this.imagePath,
-    this.avatarPath,
+    this.avatarImage,
   });
 
   @override
@@ -40,7 +40,7 @@ class NewsfeedCard extends StatelessWidget {
               children: [
                 // Enhancement 2: avatar for the user profile image
                 UserAvatar(
-                  imagePath: avatarPath,
+                  imagePath: avatarImage,
                   radius: ScreenUtil().setSp(18),
                 ),
                 SizedBox(width: screenUtilWidth),
@@ -195,7 +195,7 @@ class UserAvatar extends StatelessWidget {
     return CircleAvatar(
       radius: radius,
       backgroundColor: fbLightPrimary,
-      backgroundImage: hasImage ? AssetImage(imagePath!) : null,
+      backgroundImage: hasImage ? NetworkImage(imagePath!) : null,
       child: hasImage
           ? null
           : Icon(Icons.person, color: Colors.white, size: radius * 1.3),

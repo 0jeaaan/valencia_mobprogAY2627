@@ -2,6 +2,7 @@ import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:valencia_mobprogay2627/constants.dart';
 import 'package:valencia_mobprogay2627/screens/newsfeed_screen.dart';
 import 'package:valencia_mobprogay2627/screens/notification_screen.dart';
+import 'package:valencia_mobprogay2627/screens/profile_screen.dart';
 import 'package:valencia_mobprogay2627/widgets/custom_text.dart';
 import 'package:flutter/material.dart';
 
@@ -17,7 +18,11 @@ class _HomeScreenState extends State<HomeScreen> {
   final PageController _pageController = PageController();
 
   // Enhancement 2: the AppBar title follows the selected page.
-  final List<String> _titles = const [appName, 'Notifications', 'Profile'];
+  final List<String> _titles = const [
+    appName,
+    'Notifications',
+    'Victor Von Doom',
+  ];
 
   @override
   Widget build(BuildContext context) {
@@ -46,7 +51,7 @@ class _HomeScreenState extends State<HomeScreen> {
         children: const <Widget>[
           NewsfeedScreen(),
           NotificationScreen(),
-          Center(child: Text('Profile (coming soon)')),
+          ProfileScreen(),
         ],
         onPageChanged: (page) {
           setState(() {

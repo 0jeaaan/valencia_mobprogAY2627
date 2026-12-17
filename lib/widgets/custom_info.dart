@@ -2,17 +2,19 @@ import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:valencia_mobprogay2627/widgets/custom_text.dart';
 
-class NotificationWidget extends StatelessWidget {
-  const NotificationWidget({
+class CustomInfo extends StatelessWidget {
+  const CustomInfo({
     super.key,
     required this.name,
     required this.post,
     required this.description,
+    this.avatarImage,
   });
 
   final String name;
   final String post;
   final String description;
+  final String? avatarImage;
 
   @override
   Widget build(BuildContext context) {
@@ -20,7 +22,9 @@ class NotificationWidget extends StatelessWidget {
       padding: EdgeInsets.all(ScreenUtil().setSp(15)),
       child: Row(
         children: [
-          const Icon(Icons.person),
+          avatarImage != null
+              ? CircleAvatar(backgroundImage: NetworkImage(avatarImage!))
+              : const Icon(Icons.person),
           SizedBox(width: ScreenUtil().setSp(10)),
           Column(
             crossAxisAlignment: CrossAxisAlignment.start,

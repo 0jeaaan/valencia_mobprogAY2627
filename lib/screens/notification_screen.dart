@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
-import 'package:valencia_mobprogay2627/widgets/notification.dart';
+import 'package:valencia_mobprogay2627/widgets/custom_info.dart';
 
 /// 20 notifications generated from data.
 const List<Map<String, String>> notifications = [
@@ -101,7 +101,7 @@ class _NotificationScreenState extends State<NotificationScreen> {
         separatorBuilder: (context, index) => const Divider(height: 1),
         itemBuilder: (context, index) {
           final item = notifications[index];
-          return NotificationWidget(
+          return CustomInfo(
             name: item['name']!,
             post: item['post']!,
             description: item['description']!,

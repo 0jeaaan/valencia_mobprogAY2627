@@ -1,4 +1,4 @@
-import 'package:valencia_mobprogay2627/widgets/newsfeed_card.dart';
+import 'package:valencia_mobprogay2627/widgets/post_card.dart';
 import 'package:flutter/material.dart';
 
 /// Enhancement 1: the posts are data, not hard-coded widgets.
@@ -11,7 +11,6 @@ const List<Map<String, dynamic>> posts = [
     'date': 'Just now',
     'numOfLikes': 128,
     'imagePath': 'assets/images/post2.jpg',
-    'avatarPath': 'assets/images/profile.jpg',
   },
   {
     'userName': 'Steve Rogers',
@@ -84,13 +83,13 @@ class NewsfeedScreen extends StatelessWidget {
       itemCount: posts.length,
       itemBuilder: (context, index) {
         final post = posts[index];
-        return NewsfeedCard(
+        return PostCard(
           userName: post['userName'],
           postContent: post['postContent'],
           date: post['date'],
           numOfLikes: post['numOfLikes'],
           imagePath: post['imagePath'],
-          avatarPath: post['avatarPath'],
+          avatarImage: post['avatarImage'],
         );
       },
     );
