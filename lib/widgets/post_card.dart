@@ -1,5 +1,6 @@
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:valencia_mobprogay2627/constants.dart';
+import 'package:valencia_mobprogay2627/screens/detail_screen.dart';
 import 'package:valencia_mobprogay2627/widgets/custom_text.dart';
 import 'package:flutter/material.dart';
 
@@ -30,122 +31,142 @@ class PostCard extends StatelessWidget {
     return Card(
       color: const Color(0xFFFFF5F1),
       margin: EdgeInsets.all(screenUtilSp),
-      child: Padding(
-        padding: EdgeInsets.all(screenUtilSp),
-        child: Column(
-          crossAxisAlignment: CrossAxisAlignment.start,
-          children: [
-            Row(
-              mainAxisAlignment: MainAxisAlignment.start,
-              children: [
-                // Enhancement 2: avatar for the user profile image
-                UserAvatar(
-                  imagePath: avatarImage,
-                  radius: ScreenUtil().setSp(18),
-                ),
-                SizedBox(width: screenUtilWidth),
-                Column(
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  children: [
-                    CustomText(
-                      text: userName,
-                      fontSize: screenUtilFontUserNameSize,
-                      color: Colors.black,
-                      fontWeight: FontWeight.bold,
-                    ),
-                    Row(
-                      mainAxisAlignment: MainAxisAlignment.start,
-                      crossAxisAlignment: CrossAxisAlignment.center,
-                      children: [
-                        CustomText(
-                          text: date,
-                          fontSize: ScreenUtil().setSp(12),
-                          color: Colors.grey,
-                        ),
-                        SizedBox(width: ScreenUtil().setWidth(3)),
-                        Icon(
-                          Icons.public,
-                          color: Colors.grey,
-                          size: screenUtilIconSize,
-                        ),
-                      ],
-                    ),
-                  ],
-                ),
-                const Spacer(),
-                const Icon(Icons.more_horiz),
-              ],
+      clipBehavior: Clip.antiAlias,
+      // Enhancement 1 (Lab 4A): the whole card opens the DetailScreen,
+      // the same way a notification does.
+      child: InkWell(
+        onTap: () {
+          Navigator.push(
+            context,
+            MaterialPageRoute(
+              builder: (context) => DetailScreen(
+                userName: userName,
+                postContent: postContent,
+                date: date,
+                numOfLikes: numOfLikes ?? 0,
+                imageUrl: imagePath ?? '',
+                profileImageUrl: avatarImage ?? '',
+              ),
             ),
-            SizedBox(height: ScreenUtil().setHeight(5)),
-            // post Content
-            CustomText(
-              text: postContent,
-              fontSize: ScreenUtil().setSp(12),
-              color: Colors.black,
-            ),
-            SizedBox(height: ScreenUtil().setHeight(5)),
-            // Enhancement 1: the image area is its own widget and is only
-            // shown when the post actually has an image.
-            PostImage(imagePath: imagePath),
+          );
+        },
+        child: Padding(
+          padding: EdgeInsets.all(screenUtilSp),
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              Row(
+                mainAxisAlignment: MainAxisAlignment.start,
+                children: [
+                  // Enhancement 2: avatar for the user profile image
+                  UserAvatar(
+                    imagePath: avatarImage,
+                    radius: ScreenUtil().setSp(18),
+                  ),
+                  SizedBox(width: screenUtilWidth),
+                  Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      CustomText(
+                        text: userName,
+                        fontSize: screenUtilFontUserNameSize,
+                        color: Colors.black,
+                        fontWeight: FontWeight.bold,
+                      ),
+                      Row(
+                        mainAxisAlignment: MainAxisAlignment.start,
+                        crossAxisAlignment: CrossAxisAlignment.center,
+                        children: [
+                          CustomText(
+                            text: date,
+                            fontSize: ScreenUtil().setSp(12),
+                            color: Colors.grey,
+                          ),
+                          SizedBox(width: ScreenUtil().setWidth(3)),
+                          Icon(
+                            Icons.public,
+                            color: Colors.grey,
+                            size: screenUtilIconSize,
+                          ),
+                        ],
+                      ),
+                    ],
+                  ),
+                  const Spacer(),
+                  const Icon(Icons.more_horiz),
+                ],
+              ),
+              SizedBox(height: ScreenUtil().setHeight(5)),
+              // post Content
+              CustomText(
+                text: postContent,
+                fontSize: ScreenUtil().setSp(12),
+                color: Colors.black,
+              ),
+              SizedBox(height: ScreenUtil().setHeight(5)),
+              // Enhancement 1: the image area is its own widget and is only
+              // shown when the post actually has an image.
+              PostImage(imagePath: imagePath),
 
-            // Enhancement 3: like / comment / share are reusable widgets
-            Row(
-              mainAxisAlignment: MainAxisAlignment.spaceBetween,
-              children: [
-                PostActionButton(
-                  icon: Icons.thumb_up,
-                  iconColor: fbPrimary,
-                  label: '${numOfLikes ?? 0}',
-                  onPressed: () {},
-                ),
-                PostActionButton(
-                  icon: Icons.comment,
-                  label: 'Comment',
-                  onPressed: () {},
-                ),
-                PostActionButton(
-                  icon: Icons.redo,
-                  label: 'Share',
-                  onPressed: () {},
-                ),
-              ],
-            ),
-            Row(
-              children: [
-                UserAvatar(radius: ScreenUtil().setSp(14)),
-                SizedBox(width: ScreenUtil().setWidth(10)),
-                Container(
-                  padding: EdgeInsets.fromLTRB(
-                    ScreenUtil().setWidth(10),
-                    0,
-                    0,
-                    0,
+              // Enhancement 3: like / comment / share are reusable widgets
+              Row(
+                mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                children: [
+                  PostActionButton(
+                    icon: Icons.thumb_up,
+                    iconColor: fbPrimary,
+                    label: '${numOfLikes ?? 0}',
+                    onPressed: () {},
                   ),
-                  alignment: Alignment.centerLeft,
-                  height: ScreenUtil().setHeight(25),
-                  width: ScreenUtil().setWidth(330),
-                  decoration: BoxDecoration(
-                    color: Colors.grey[200],
-                    borderRadius: BorderRadius.all(
-                      Radius.circular(ScreenUtil().setSp(10)),
+                  PostActionButton(
+                    icon: Icons.comment,
+                    label: 'Comment',
+                    onPressed: () {},
+                  ),
+                  PostActionButton(
+                    icon: Icons.redo,
+                    label: 'Share',
+                    onPressed: () {},
+                  ),
+                ],
+              ),
+              Row(
+                children: [
+                  UserAvatar(radius: ScreenUtil().setSp(14)),
+                  SizedBox(width: ScreenUtil().setWidth(10)),
+                  Container(
+                    padding: EdgeInsets.fromLTRB(
+                      ScreenUtil().setWidth(10),
+                      0,
+                      0,
+                      0,
+                    ),
+                    alignment: Alignment.centerLeft,
+                    height: ScreenUtil().setHeight(25),
+                    width: ScreenUtil().setWidth(330),
+                    decoration: BoxDecoration(
+                      color: Colors.grey[200],
+                      borderRadius: BorderRadius.all(
+                        Radius.circular(ScreenUtil().setSp(10)),
+                      ),
+                    ),
+                    child: CustomText(
+                      text: 'Write a comment...',
+                      fontSize: ScreenUtil().setSp(11),
+                      color: Colors.grey,
                     ),
                   ),
-                  child: CustomText(
-                    text: 'Write a comment...',
-                    fontSize: ScreenUtil().setSp(11),
-                    color: Colors.grey,
-                  ),
-                ),
-              ],
-            ),
-            SizedBox(height: ScreenUtil().setHeight(10)),
-            CustomText(
-              text: 'View all comments',
-              fontSize: ScreenUtil().setSp(12),
-              fontWeight: FontWeight.bold,
-              color: Colors.black,
-            ),
-          ],
+                ],
+              ),
+              SizedBox(height: ScreenUtil().setHeight(10)),
+              CustomText(
+                text: 'View all comments',
+                fontSize: ScreenUtil().setSp(12),
+                fontWeight: FontWeight.bold,
+                color: Colors.black,
+              ),
+            ],
+          ),
         ),
       ),
     );

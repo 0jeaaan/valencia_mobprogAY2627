@@ -3,7 +3,7 @@ import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:valencia_mobprogay2627/constants.dart';
 import 'package:valencia_mobprogay2627/widgets/custom_text.dart';
 
-class DetailScreen extends StatelessWidget {
+class DetailScreen extends StatefulWidget {
   const DetailScreen({
     super.key,
     required this.userName,
@@ -22,7 +22,33 @@ class DetailScreen extends StatelessWidget {
   final String profileImageUrl;
 
   @override
+  State<DetailScreen> createState() => _DetailScreenState();
+}
+
+class _DetailScreenState extends State<DetailScreen> {
+  // Enhancement 3: likes live in the State so they can change
+  late int _numOfLikes;
+  bool _liked = false;
+
+  @override
+  void initState() {
+    super.initState();
+    _numOfLikes = widget.numOfLikes;
+  }
+
+  void _onLikePressed() {
+    setState(() {
+      _numOfLikes++;
+      _liked = true;
+    });
+  }
+
+  @override
   Widget build(BuildContext context) {
+    final userName = widget.userName;
+    final date = widget.date;
+    final imageUrl = widget.imageUrl;
+    final profileImage = imageProviderFrom(widget.profileImageUrl);
     return Scaffold(
       appBar: AppBar(centerTitle: true, title: Text(userName)),
       body: Container(
@@ -31,9 +57,21 @@ class DetailScreen extends StatelessWidget {
         child: SingleChildScrollView(
           child: Column(
             children: [
+              // asset or network post image (nothing when empty)
               (imageUrl.isEmpty)
                   ? SizedBox(height: ScreenUtil().setHeight(0))
-                  : Image.network(imageUrl),
+                  : isNetworkImage(imageUrl)
+                  ? Image.network(
+                      imageUrl,
+                      width: double.infinity,
+                      fit: BoxFit.cover,
+                      errorBuilder: (c, e, s) => const SizedBox.shrink(),
+                    )
+                  : Image.asset(
+                      imageUrl,
+                      width: double.infinity,
+                      fit: BoxFit.cover,
+                    ),
               SizedBox(height: ScreenUtil().setHeight(20)),
               Container(
                 padding: EdgeInsets.symmetric(
@@ -42,11 +80,11 @@ class DetailScreen extends StatelessWidget {
                 child: Row(
                   mainAxisAlignment: MainAxisAlignment.start,
                   children: [
-                    (profileImageUrl.isEmpty)
+                    (profileImage == null)
                         ? const Icon(Icons.person)
                         : CircleAvatar(
                             radius: ScreenUtil().setWidth(20),
-                            backgroundImage: NetworkImage(profileImageUrl),
+                            backgroundImage: profileImage,
                           ),
                     SizedBox(width: ScreenUtil().setWidth(10)),
                     Column(
@@ -83,6 +121,18 @@ class DetailScreen extends StatelessWidget {
                 ),
               ),
               SizedBox(height: ScreenUtil().setHeight(15)),
+              Container(
+                alignment: Alignment.centerLeft,
+                padding: EdgeInsets.symmetric(
+                  horizontal: ScreenUtil().setWidth(20),
+                ),
+                child: CustomText(
+                  text: widget.postContent,
+                  fontSize: ScreenUtil().setSp(14),
+                  color: Colors.black,
+                ),
+              ),
+              SizedBox(height: ScreenUtil().setHeight(10)),
               const Divider(),
               Container(
                 padding: EdgeInsets.symmetric(
@@ -91,17 +141,18 @@ class DetailScreen extends StatelessWidget {
                 child: Row(
                   mainAxisAlignment: MainAxisAlignment.start,
                   children: [
+                    // Enhancement 3: every tap adds one like
                     TextButton.icon(
-                      onPressed: () {},
+                      onPressed: _onLikePressed,
                       icon: Icon(
-                        Icons.thumb_up_alt_outlined,
-                        color: fbDarkPrimary,
+                        _liked ? Icons.thumb_up : Icons.thumb_up_alt_outlined,
+                        color: _liked ? fbPrimary : fbDarkPrimary,
                         size: ScreenUtil().setSp(20),
                       ),
                       label: CustomText(
-                        text: (numOfLikes == 0)
+                        text: (_numOfLikes == 0)
                             ? 'Like'
-                            : numOfLikes.toString(),
+                            : _numOfLikes.toString(),
                         fontSize: ScreenUtil().setSp(12),
                         color: fbDarkPrimary,
                       ),

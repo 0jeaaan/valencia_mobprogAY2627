@@ -154,7 +154,7 @@ class _NotificationScreenState extends State<NotificationScreen> {
             post: item['post']!,
             description: item['description']!,
             avatarImage: item['avatarImage'],
-            date: item['date'] ?? '',
+            date: item['date'] ?? 'December 2026',
             numOfLikes: int.tryParse(item['likes'] ?? '') ?? 0,
             imageUrl: item['imageUrl'] ?? '',
           );

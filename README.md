@@ -79,3 +79,18 @@ Because these widgets only take data through their constructors, I could import 
 - *AppBar title didn't change after hot reload.* The titles list is created once in the `State`, so hot reload kept the old value. A **hot restart** rebuilt the state and showed my name.
 
 **Screenshots:** before and after the enhancement are in the `SCREENSHOTS/Lab 3A` folder of the submission.
+
+---
+
+## Lab Activity 4: interactive widgets
+
+**What was added**
+- `screens/detail_screen.dart`: a detail view of a single post (image, author, date, content, Like / Comment / Share).
+- `CustomInfo` is wrapped in an `InkWell`. Tapping a notification pushes a `DetailScreen` with `Navigator.push` and a `MaterialPageRoute`. Items on the profile's About tab use `atProfiles: true`, so they don't navigate.
+
+**Enhancements**
+1. **Clickable PostCard.** The whole `PostCard` is wrapped in an `InkWell` (same as the notification). Tapping any post in the newsfeed or on the profile opens its `DetailScreen`, passing its name, content, date, likes, image and avatar.
+2. **Notification icon as image.** Each notification shows the sender's picture (asset or network) through `UserAvatar`. When there's no picture it falls back to a **person icon**. The date is shown under the description.
+3. **Likes increment on DetailScreen.** `DetailScreen` is now a `StatefulWidget`. The like count is copied into the `State` in `initState()`, and every tap on Like calls `setState(() => _numOfLikes++)`. The thumb icon also changes from outlined to filled after the first like. `DetailScreen` was also updated to load asset or network images, since post images can come from either.
+
+**Screenshots:** before and after the enhancement are in the `SCREENSHOTS/Lab 4A` folder of the submission.

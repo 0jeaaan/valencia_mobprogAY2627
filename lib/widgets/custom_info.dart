@@ -85,6 +85,12 @@ class CustomInfo extends StatelessWidget {
                     color: Colors.black,
                     fontStyle: FontStyle.italic,
                   ),
+                  if (date.isNotEmpty)
+                    CustomText(
+                      text: date,
+                      fontSize: ScreenUtil().setSp(11),
+                      color: Colors.grey,
+                    ),
                 ],
               ),
             ),
