@@ -28,6 +28,7 @@ class NewsfeedCard extends StatelessWidget {
     final screenUtilIconSize = ScreenUtil().setSp(15);
 
     return Card(
+      color: const Color(0xFFFFF5F1),
       margin: EdgeInsets.all(screenUtilSp),
       child: Padding(
         padding: EdgeInsets.all(screenUtilSp),
@@ -38,7 +39,10 @@ class NewsfeedCard extends StatelessWidget {
               mainAxisAlignment: MainAxisAlignment.start,
               children: [
                 // Enhancement 2: avatar for the user profile image
-                UserAvatar(imagePath: avatarPath, radius: ScreenUtil().setSp(18)),
+                UserAvatar(
+                  imagePath: avatarPath,
+                  radius: ScreenUtil().setSp(18),
+                ),
                 SizedBox(width: screenUtilWidth),
                 Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
