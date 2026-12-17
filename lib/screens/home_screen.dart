@@ -21,7 +21,7 @@ class _HomeScreenState extends State<HomeScreen> {
   final List<String> _titles = const [
     appName,
     'Notifications',
-    'Victor Von Doom',
+    profileName, // Lab 3A Enhancement 1: my name
   ];
 
   @override

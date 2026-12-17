@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
+import 'package:valencia_mobprogay2627/constants.dart';
 import 'package:valencia_mobprogay2627/widgets/custom_text.dart';
 
 class CustomButton extends StatefulWidget {
@@ -9,11 +10,12 @@ class CustomButton extends StatefulWidget {
     required this.buttonName,
     this.fontColor = Colors.black,
     this.outlineColor = Colors.black,
+    this.backgroundColor = fbPrimary,
     required this.onPressed,
   });
 
   final String buttonType, buttonName;
-  final Color fontColor, outlineColor;
+  final Color fontColor, outlineColor, backgroundColor;
   final Function() onPressed;
 
   @override
@@ -46,9 +48,11 @@ class _CustomButtonState extends State<CustomButton> {
       return ElevatedButton(
         onPressed: widget.onPressed,
         style: ElevatedButton.styleFrom(
+          backgroundColor: widget.backgroundColor,
+          // same size as the outlined button
           padding: EdgeInsets.symmetric(
-            vertical: ScreenUtil().setHeight(30),
-            horizontal: ScreenUtil().setWidth(10),
+            vertical: ScreenUtil().setHeight(10),
+            horizontal: ScreenUtil().setWidth(30),
           ),
           shape: RoundedRectangleBorder(
             borderRadius: BorderRadius.circular(10),

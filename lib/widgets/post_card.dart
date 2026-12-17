@@ -9,7 +9,7 @@ class PostCard extends StatelessWidget {
   final String date;
   final int? numOfLikes;
   final String? imagePath; // Enhancement 1: optional post image (asset path)
-  final String? avatarImage; // profile image (network URL)
+  final String? avatarImage; // profile image: asset path or network URL
   const PostCard({
     super.key,
     required this.userName,
@@ -166,22 +166,42 @@ class PostImage extends StatelessWidget {
       padding: EdgeInsets.symmetric(vertical: ScreenUtil().setHeight(5)),
       child: ClipRRect(
         borderRadius: BorderRadius.circular(ScreenUtil().setSp(8)),
-        child: Image.asset(
-          imagePath!,
-          width: double.infinity,
-          height: ScreenUtil().setHeight(220),
-          fit: BoxFit.cover,
-          errorBuilder: (context, error, stackTrace) => Container(
-            height: ScreenUtil().setHeight(220),
-            color: Colors.grey[300],
-            alignment: Alignment.center,
-            child: const Icon(Icons.broken_image, color: Colors.grey),
-          ),
-        ),
+        child: isNetworkImage(imagePath!)
+            ? Image.network(
+                imagePath!,
+                width: double.infinity,
+                height: ScreenUtil().setHeight(220),
+                fit: BoxFit.cover,
+                loadingBuilder: (context, child, progress) => progress == null
+                    ? child
+                    : Container(
+                        height: ScreenUtil().setHeight(220),
+                        color: Colors.grey[200],
+                        alignment: Alignment.center,
+                        child: const CircularProgressIndicator(
+                          color: fbPrimary,
+                        ),
+                      ),
+                errorBuilder: (context, error, stackTrace) => _fallback(),
+              )
+            : Image.asset(
+                imagePath!,
+                width: double.infinity,
+                height: ScreenUtil().setHeight(220),
+                fit: BoxFit.cover,
+                errorBuilder: (context, error, stackTrace) => _fallback(),
+              ),
       ),
     );
   }
 }
+
+Widget _fallback() => Container(
+  height: ScreenUtil().setHeight(220),
+  color: Colors.grey[300],
+  alignment: Alignment.center,
+  child: const Icon(Icons.broken_image, color: Colors.grey),
+);
 
 /// Enhancement 2: circular avatar with a person icon as fallback.
 class UserAvatar extends StatelessWidget {
@@ -191,11 +211,14 @@ class UserAvatar extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final hasImage = imagePath != null && imagePath!.isNotEmpty;
+    // asset or network image, null when empty -> person icon fallback
+    final provider = imageProviderFrom(imagePath);
+    final hasImage = provider != null;
     return CircleAvatar(
       radius: radius,
       backgroundColor: fbLightPrimary,
-      backgroundImage: hasImage ? NetworkImage(imagePath!) : null,
+      backgroundImage: provider,
+      onBackgroundImageError: hasImage ? (error, stackTrace) {} : null,
       child: hasImage
           ? null
           : Icon(Icons.person, color: Colors.white, size: radius * 1.3),

@@ -1,6 +1,8 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
+import 'package:valencia_mobprogay2627/constants.dart';
 import 'package:valencia_mobprogay2627/widgets/custom_text.dart';
+import 'package:valencia_mobprogay2627/widgets/post_card.dart';
 
 class CustomInfo extends StatelessWidget {
   const CustomInfo({
@@ -9,12 +11,14 @@ class CustomInfo extends StatelessWidget {
     required this.post,
     required this.description,
     this.avatarImage,
+    this.icon,
   });
 
   final String name;
   final String post;
   final String description;
-  final String? avatarImage;
+  final String? avatarImage; // asset path or network URL
+  final IconData? icon; // optional icon instead of a picture
 
   @override
   Widget build(BuildContext context) {
@@ -22,33 +26,41 @@ class CustomInfo extends StatelessWidget {
       padding: EdgeInsets.all(ScreenUtil().setSp(15)),
       child: Row(
         children: [
-          avatarImage != null
-              ? CircleAvatar(backgroundImage: NetworkImage(avatarImage!))
-              : const Icon(Icons.person),
+          icon != null
+              ? CircleAvatar(
+                  radius: ScreenUtil().setSp(20),
+                  backgroundColor: fbTextColorWhite,
+                  child: Icon(icon, color: fbPrimary),
+                )
+              : UserAvatar(
+                  imagePath: avatarImage,
+                  radius: ScreenUtil().setSp(20),
+                ),
           SizedBox(width: ScreenUtil().setSp(10)),
-          Column(
-            crossAxisAlignment: CrossAxisAlignment.start,
-            children: [
-              CustomText(
-                text: name,
-                fontSize: ScreenUtil().setSp(20),
-                color: Colors.black,
-                fontWeight: FontWeight.w800,
-              ),
-              CustomText(
-                text: 'Post: $post',
-                fontSize: ScreenUtil().setSp(13),
-                color: Colors.black,
-              ),
-              CustomText(
-                text: description,
-                fontSize: ScreenUtil().setSp(12),
-                color: Colors.black,
-                fontStyle: FontStyle.italic,
-              ),
-            ],
+          Expanded(
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                CustomText(
+                  text: name,
+                  fontSize: ScreenUtil().setSp(20),
+                  color: Colors.black,
+                  fontWeight: FontWeight.w800,
+                ),
+                CustomText(
+                  text: 'Post: $post',
+                  fontSize: ScreenUtil().setSp(13),
+                  color: Colors.black,
+                ),
+                CustomText(
+                  text: description,
+                  fontSize: ScreenUtil().setSp(12),
+                  color: Colors.black,
+                  fontStyle: FontStyle.italic,
+                ),
+              ],
+            ),
           ),
-          const Spacer(),
           const Icon(Icons.more_horiz),
         ],
       ),
